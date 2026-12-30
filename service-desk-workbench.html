@@ -285,16 +285,44 @@
   </div>
 </section>
 
+<section id="v2">
+  <div class="wrap">
+    <div class="mono num">05b &middot; Version 2</div>
+    <h2 class="reveal">Growing it from one desk to a team, without lying about it</h2>
+    <p class="reveal" style="max-width:62ch">Version 2 adds a shared library, a review workflow, a visual path editor, a practice mode and a documentation health check. The rule I kept: <b>no feature may claim something it doesn&rsquo;t do.</b> There is no sign-in, so the review screens say so out loud, and the project docs list what is not built.</p>
+
+    <div class="twocol reveal">
+      <div class="txt"><h3>Decision paths you can edit</h3><p>Questions, answers, retries and endings, edited with plain forms and menus. The checker runs as you type and lists every problem in words, so a broken path can&rsquo;t be saved.</p><ul><li>No dragging needed, so it works from the keyboard</li><li>Deleting a step never silently re-points a path at a different one; I found that bug by writing the test first</li><li>A preview shows exactly what the technician will see</li></ul></div>
+      <div class="frame"><img loading="lazy" src="service-desk-workbench-assets/v2-editor.jpg" width="1280" height="905" alt="The decision-path editor: a question with Yes, No and an alternative answer, each connected to a destination, with a live preview of the technician view below."></div>
+    </div>
+
+    <div class="twocol flip reveal">
+      <div class="txt"><h3>Practice that can&rsquo;t touch real numbers</h3><p>Guided scenarios on made-up tickets. Run a check, read the simulated result, pick the outcome. The summary names missed checks, answers given without checking, and unnecessary steps.</p><ul><li>Results are labeled as simulated, never presented as real diagnoses</li><li>Nothing is logged to History or team stats; a test compares storage before and after</li></ul></div>
+      <div class="frame"><img loading="lazy" src="service-desk-workbench-assets/v2-practice.jpg" width="1280" height="800" alt="A practice summary showing the outcome, missed checks, an answer given without running the check, and unnecessary troubleshooting."></div>
+    </div>
+
+    <div class="twocol reveal">
+      <div class="txt"><h3>Documentation has a health check</h3><p>Team Stats now shows which procedures lack validation, have dead-end questions or unreachable steps, are missing screenshots, are waiting for review, or may be out of date against their source Word file.</p><ul><li>Reads procedures only, never tickets</li><li>Tips the importer suggested are labeled as automatic until a person reviews them</li></ul></div>
+      <div class="frame"><img loading="lazy" src="service-desk-workbench-assets/v2-quality.jpg" width="1280" height="780" alt="The Documentation Quality panel with counts per kind of problem and a list of findings for one procedure."></div>
+    </div>
+
+    <div class="twocol flip reveal">
+      <div class="txt"><h3>A shared library with a review step</h3><p>A small local service holds one approved library with screenshots. Technicians suggest changes, a reviewer compares before and after, then publishes, requests changes or rejects. Everyone else is told a new version exists and chooses when to switch.</p><ul><li>Honest limit: <b>no sign-in</b>. Names are labels and reviewer mode is a switch, so it demonstrates the workflow, not access control</li><li>The public demo here runs without the service; the review screens say so</li></ul></div>
+      <div class="frame"><img loading="lazy" src="service-desk-workbench-assets/v2-shared-demo.jpg" width="1280" height="795" alt="A guided step showing a sample screenshot of a VPN client, loaded from the shared library."></div>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="numbers">
   <div class="wrap">
     <div class="mono num">06 &middot; By the numbers</div>
     <h2 class="reveal">What I can measure so far</h2>
     <div class="stats reveal">
       <div class="stat"><div class="big">9</div><div class="lab">releases</div><div class="note">v1.0 to v1.8, shipped across 9 pull requests</div></div>
-      <div class="stat"><div class="big">111</div><div class="lab">unit tests</div><div class="note">plus 284 checks in a real-browser test of the built file</div></div>
+      <div class="stat"><div class="big">300</div><div class="lab">unit tests</div><div class="note">plus 13 real-browser suites run against the built file, each asserting zero errors and zero network requests</div></div>
       <div class="stat"><div class="big">0</div><div class="lab">dependencies</div><div class="note">no libraries, no build step to run the app</div></div>
       <div class="stat"><div class="big">0</div><div class="lab">network requests</div><div class="note">asserted in the browser test on every run</div></div>
-      <div class="stat"><div class="big">265<span style="font-size:.5em"> KB</span></div><div class="lab">the whole app</div><div class="note">one file, including the sample procedures</div></div>
+      <div class="stat"><div class="big">607<span style="font-size:.5em"> KB</span></div><div class="lab">the whole app</div><div class="note">still one file, now including the editor, review and practice screens</div></div>
       <div class="stat"><div class="big">29<span style="font-size:.5em"> ms</span></div><div class="lab">to search 1,000 procedures</div><div class="note">median; about 3 ms at 100. Measured on synthetic 8-step procedures</div></div>
       <div class="stat"><div class="big">4.5:1</div><div class="lab">minimum text contrast</div><div class="note">WCAG AA across 2 themes &times; 4 accents, guarded by a test</div></div>
       <div class="stat"><div class="big">1,000+</div><div class="lab">procedures fit in browser storage</div><div class="note">and the app says so honestly when it is nearly full</div></div>

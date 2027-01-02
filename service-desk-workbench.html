@@ -54,6 +54,7 @@
   .shotwrap{margin-top:48px}
   .frame{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
   .frame img{border-radius:3px;width:100%;height:auto}
+  .frame video{display:block;width:100%;max-width:100%;height:auto;border-radius:3px}
   .cap{color:var(--faint);font-size:14px;margin-top:12px}
 
   /* sections */
@@ -300,8 +301,8 @@
     </div>
 
     <div class="twocol reveal">
-      <div class="txt"><h3>It works on a phone</h3><p>Checked at phone width: the search prompt shortens instead of being cut off, long messages stay readable, and nothing scrolls sideways. A technician walking to a desk can still use it.</p></div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap"><div class="frame" style="flex:1 1 150px;max-width:230px"><img loading="lazy" src="service-desk-workbench-assets/v2-phone-home.jpg" width="780" height="1688" alt="The home screen at phone width."></div><div class="frame" style="flex:1 1 150px;max-width:230px"><img loading="lazy" src="service-desk-workbench-assets/v2-phone-ticket.jpg" width="780" height="1688" alt="A guided first ticket at phone width, with the guide and a Why this step note."></div></div>
+      <div class="txt"><h3>It has a phone layout for standing at someone’s desk</h3><p>On a phone, an open ticket becomes one thing per screen: a slim header with <em>Step 2 of 6</em>, the step in large type, and big Done, Didn’t work, Not applicable and Unable to complete buttons that fit on the first screen. Tabs, search and toggles step out of the way, and copy-notes, ask-AI and the full checklist sit one tap away under More. A test enforces that the step and every answer button are on screen without scrolling. Checked in phone emulation, not yet on real devices.</p></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap"><div class="frame" style="flex:1 1 150px;max-width:230px"><img loading="lazy" src="service-desk-workbench-assets/v2-phone-home.jpg" width="780" height="1688" alt="The home screen at phone width."></div><div class="frame" style="flex:1 1 150px;max-width:230px"><img loading="lazy" src="service-desk-workbench-assets/v2-phone-ticket.jpg" width="780" height="1688" alt="A guided step at phone width: a slim header reading Step 2 of 6, the instruction, and four large answer buttons."></div><div class="frame" style="flex:1 1 150px;max-width:230px"><img loading="lazy" src="service-desk-workbench-assets/v2-phone-more.jpg" width="780" height="1688" alt="The More sheet with Copy ticket notes, Ask AI, the full checklist, computer details and New issue."></div></div>
     </div>
 
     <div class="twocol reveal">
@@ -332,7 +333,7 @@
     <h2 class="reveal">What I can measure so far</h2>
     <div class="stats reveal">
       <div class="stat"><div class="big">9</div><div class="lab">releases</div><div class="note">v1.0 to v1.8, shipped across 9 pull requests</div></div>
-      <div class="stat"><div class="big">304</div><div class="lab">unit tests</div><div class="note">plus 14 real-browser suites run against the built file, each asserting zero errors and zero network requests</div></div>
+      <div class="stat"><div class="big">304</div><div class="lab">unit tests</div><div class="note">plus 15 real-browser suites run against the built file, each asserting zero errors and zero network requests</div></div>
       <div class="stat"><div class="big">0</div><div class="lab">dependencies</div><div class="note">no libraries, no build step to run the app</div></div>
       <div class="stat"><div class="big">0</div><div class="lab">network requests</div><div class="note">asserted in the browser test on every run</div></div>
       <div class="stat"><div class="big">617<span style="font-size:.5em"> KB</span></div><div class="lab">the whole app</div><div class="note">still one file, now including the editor, review and practice screens</div></div>

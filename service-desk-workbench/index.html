@@ -817,6 +817,50 @@ body.tour-on .home .tip, body.tour-on .home .saved { display: none; }
 .toast { width: max-content; max-width: calc(100vw - 32px); }
 @media (max-width: 600px) { .toast { border-radius: 18px; text-align: left; } }
 
+/* ==========================================================================
+   Phone layout (app column 560px or narrower): one thing per screen, thumb-sized buttons
+   ========================================================================== */
+.phonebar, .pscrim, .pmenu { display: none; }
+body.cw-phone .btn, body.cw-phone .btnchip, body.cw-phone .seg button, body.cw-phone summary { min-height: 44px; }
+body.cw-phone .btn.link.sm { min-height: 40px; }
+body.cw-phone #demobar { padding: 5px 10px; font-size: 11.5px; line-height: 1.3; }
+body.cw-phone.in-ticket #top, body.cw-phone.in-ticket #demobar, body.cw-phone.in-ticket #tabs.single { display: none; }
+body.cw-phone .guidedv .phonebar { display: block; position: sticky; top: -12px; z-index: 6; margin: -16px -16px 12px; padding: 8px 10px 0; background: var(--surface); border-bottom: 1px solid var(--border); border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.pbrow { display: flex; align-items: center; gap: 6px; }
+.pbback, .pbmore { flex: none; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 700; display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+.pbmore { padding: 0 10px; color: var(--accent); font-size: 14px; }
+.pbtitle { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.pbtitle b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pbstep { font-size: 12.5px; color: var(--text-2); font-weight: 600; }
+.pbbar { height: 3px; margin: 4px -10px 0; background: var(--border); }
+.pbbar i { display: block; height: 100%; background: var(--accent); transition: width .25s var(--ease); }
+body.cw-phone .guidedv .dhead, body.cw-phone .guidedv .backbtn, body.cw-phone .guidedv .ghead { display: none; }
+body.cw-phone .footg { display: none; }
+body.cw-phone .guidedv .guided .gcard { border-left-width: 3px; padding: 16px 16px 12px; }
+body.cw-phone .guidedv .gtitle { font-size: 21px; line-height: 1.25; }
+body.cw-phone .coach { padding: 8px 10px; font-size: 12.5px; line-height: 1.4; }
+body.cw-phone .coach .btn { margin: 4px 0 0; min-height: 36px; }
+body.cw-phone .learnfold { padding: 0; }
+body.cw-phone .learnfold summary { padding: 10px 12px; font-weight: 600; font-size: 13.5px; color: var(--accent); cursor: pointer; }
+body.cw-phone .learnfold p { margin: 0; padding: 0 12px 10px; font-size: 14px; }
+/* the answer buttons stay pinned where a thumb rests */
+body.cw-phone .gcard.k-current .gbtns[aria-label="Result of this step"] { position: sticky; bottom: 0; z-index: 4; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px -16px 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border); }
+body.cw-phone .gbtns[aria-label="Result of this step"] .gbtn { min-height: 52px; padding: 6px 6px; justify-content: center; text-align: center; }
+body.cw-phone .gbtns[aria-label="Result of this step"] .gbtn svg, body.cw-phone .gbtns[aria-label="Result of this step"] .gbtn .gsub { display: none; }
+body.cw-phone .gbtns[aria-label="Result of this step"] .gbtn b { font-size: 13.5px; line-height: 1.2; }
+body.cw-phone .gbtns[aria-label="Result of this step"] .gbtn.done { grid-column: 1 / -1; min-height: 56px; }
+body.cw-phone .gbtns[aria-label="Result of this step"] .gbtn.done b { font-size: 17px; }
+body.cw-phone .gcard .gq { margin: 12px 0 0; font-size: 13px; }
+/* "More" sheet */
+body.cw-phone .pscrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .5); }
+body.cw-phone .pmenu { display: grid; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border-strong); border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .35); }
+body.cw-phone .pmitem { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 52px; padding: 0 16px; font-size: 15px; font-weight: 600; text-align: left; border-radius: 12px; }
+body.cw-phone .pmclose { justify-content: center; border: 1px solid var(--border); background: transparent; color: var(--text-2); cursor: pointer; font-family: inherit; }
+@media (prefers-reduced-motion: reduce) { .pbbar i { transition: none; } }
+/* phone, guided: the ticket notes and optional device chip live in the More sheet, so the screen stays about the next step */
+body.cw-phone .detailgrid:has(.guidedv) .notescard, body.cw-phone .guidedv .intakebar { display: none; }
+body.cw-phone .detailgrid:has(.guidedv) { display: block; }
+
 </style>
 </head>
 <body>
@@ -5711,6 +5755,10 @@ window.WB_DEMO = true;
   function paintWidth() {
     var col = document.getElementById('col'), w = col ? col.clientWidth : window.innerWidth;
     document.body.classList.toggle('cw-wide', w >= 1180); document.body.classList.toggle('cw-narrow', w <= 880);
+    // phone layout: one thing per screen, big thumb buttons. Re-draw an open ticket if the screen crosses this line (rotating a phone)
+    var phoneNow = w <= 560, wasPhone = document.body.classList.contains('cw-phone');
+    document.body.classList.toggle('cw-phone', phoneNow);
+    if (phoneNow !== wasPhone) { try { if (ui && ui.view === 'work' && ui.detailOpen && runHost && ui.activeId) renderRun(); } catch (e) { /* not drawn yet */ } }
     // on a phone the long example does not fit and was cut off mid-word, so show a short prompt there
     if (searchInput) searchInput.placeholder = w < 560 ? 'What\u2019s the issue?' : 'What\u2019s the issue?  e.g. can\u2019t log in, VPN down\u2026';
   }
@@ -5970,7 +6018,8 @@ window.WB_DEMO = true;
   function renderTabs() {
     syncTitle();
     clear(tabsEl);
-    tabsEl.classList.toggle('hidden', !ui.runs.length);
+    tabsEl.classList.toggle('hidden', !ui.runs.length); tabsEl.classList.toggle('single', ui.runs.length < 2);
+    document.body.classList.toggle('in-ticket', ui.view === 'work' && !!ui.detailOpen);
     if (!ui.runs.length) return;
     ui.runs.forEach(function (r) {
       var on = r.id === ui.activeId && ui.view === 'work' && ui.detailOpen, pr = C.progress(r.proc, r.state);
@@ -6204,8 +6253,13 @@ window.WB_DEMO = true;
   }
   // Learning mode: an optional, author-written "why" and "what good looks like" for a step. Never generated, only shown when a person wrote it.
   function learnOn() { return settings.learning !== false; }
+  function isPhone() { return document.body.classList.contains('cw-phone'); }
   function learnBlock(s) {
     if (!learnOn() || !s || !(s.why || s.good)) return null;
+    if (isPhone()) { // on a phone the notes fold away so the instruction and the buttons stay on screen
+      return h('details', { class: 'learn learnfold' }, h('summary', { text: 'Why this step? What good looks like?' }),
+        s.why ? h('p', null, h('b', { text: 'Why this step: ' }), s.why) : null, s.good ? h('p', null, h('b', { text: 'What good looks like: ' }), s.good) : null);
+    }
     return h('div', { class: 'learn', role: 'note' }, s.why ? h('p', null, h('b', { text: 'Why this step: ' }), s.why) : null, s.good ? h('p', null, h('b', { text: 'What good looks like: ' }), s.good) : null);
   }
   // "Your first ticket": a small coach that explains the card in front of you, in plain words, as you work a real procedure.
@@ -6220,7 +6274,8 @@ window.WB_DEMO = true;
   };
   function coachEl(phase) {
     var c = COACH[phase] || ['Keep going.', 'Follow the card in front of you. Press Previous step if you tapped something by mistake.'];
-    return h('div', { class: 'coach', role: 'note', 'aria-label': 'Guide to this screen' }, h('span', { class: 'coachtag', text: 'Your first ticket' }), ' ', h('b', { text: c[0] }), ' ' + c[1],
+    var body = isPhone() ? c[1].split('. ')[0].replace(/\.$/, '') + '.' : c[1];
+    return h('div', { class: 'coach', role: 'note', 'aria-label': 'Guide to this screen' }, h('span', { class: 'coachtag', text: 'Your first ticket' }), ' ', h('b', { text: c[0] }), ' ' + body,
       h('button', { class: 'btn link sm', type: 'button', text: 'Hide this guide', onclick: function () { ui.coach = false; settings.coachDone = true; saveSettings(); render(); } }));
   }
   function openFirstTicket() {
@@ -6688,7 +6743,33 @@ window.WB_DEMO = true;
     refs.warn = h('div');
     refs.extra = h('textarea', { 'aria-label': 'Additional notes', placeholder: 'Anything else to include in the ticket notes\u2026', value: st.extra, oninput: function (e) { st.extra = e.target.value; updateNotes(); } });
 
-    var left = h('div', { class: 'card checkcard' },
+    // ----- phone layout: a slim header and a "More" sheet replace the tabs, ring, toggles and footer -----
+    function phoneBar() {
+      var prg = C.progress(p, st), pc = prg.total ? Math.round(100 * prg.handled / prg.total) : 0, ph = gInfo.phase, where;
+      if (ph === 'step' || ph === 'choice' || ph === 'failure') where = 'Step ' + Math.min(Math.max(gInfo.index + 1, 1), prg.total) + ' of ' + prg.total;
+      else if (ph === 'validation') where = 'Check the fix'; else if (ph === 'unresolved') where = 'Issue remains';
+      else if (ph === 'complete') where = 'Resolved'; else if (ph === 'escalation') where = 'Escalation'; else where = 'A quick question';
+      return h('div', { class: 'phonebar' },
+        h('div', { class: 'pbrow' },
+          h('button', { class: 'pbback', 'aria-label': 'Back to results', onclick: hideDetail }, icon('back', 20)),
+          h('div', { class: 'pbtitle' }, h('b', { text: shortName(displayTitle(p)) }), h('span', { class: 'pbstep', text: where })),
+          h('button', { class: 'pbmore', 'aria-haspopup': 'dialog', onclick: function () { run.pmenu = true; renderRun(); } }, 'More')),
+        h('div', { class: 'pbbar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pc), 'aria-label': 'Progress' }, h('i', { style: 'width:' + pc + '%' })));
+    }
+    function phoneMenu() {
+      function close() { run.pmenu = false; renderRun(); }
+      function item(label, ic, fn) { return h('button', { class: 'pmitem', onclick: function () { fn(); } }, icon(ic, 18), label); }
+      return [h('div', { class: 'pscrim', onclick: close }),
+        h('div', { class: 'pmenu', role: 'dialog', 'aria-label': 'More actions' },
+          copyButton('btn pmitem primary', 'Copy ticket notes', function () { return C.buildNotes(p, st).text; }, 'Notes copied. Paste into Jira.'),
+          item('Ask AI about this', 'sparkles', function () { run.pmenu = false; run.aiOpen = true; run.aiEdited = false; run.aiPrompt = aiPromptNow(); renderRun(); var pn = runHost.querySelector('.panel.ai'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'start' }); }),
+          item('Show the full checklist', 'list', function () { run.pmenu = false; setViewMode('checklist'); }),
+          item('Computer details', 'panel', function () { run.pmenu = false; run.devOpen = true; renderRun(); var ip = runHost.querySelector('.panel.intake'); if (ip && ip.scrollIntoView) ip.scrollIntoView({ block: 'start' }); }),
+          item('New issue', 'plus', function () { run.pmenu = false; newIssue(); }),
+          h('button', { class: 'pmitem pmclose', onclick: close }, 'Close'))];
+    }
+    var left = h('div', { class: 'card checkcard' + (guided ? ' guidedv' : '') },
+      guided ? phoneBar() : null,
       h('button', { class: 'btn sm backbtn', onclick: hideDetail }, icon('back', 15), 'Results'),
       h('div', { class: 'dhead' },
         h('div', { class: 'dtitle' },
@@ -6722,7 +6803,7 @@ window.WB_DEMO = true;
       h('p', { class: 'muted small', style: 'margin:14px 0 0', text: 'History stores only procedure names, outcome, step count and time. Never ticket text, and never what you typed in the search box.' }),
       h('div', { class: 'muted small', style: 'margin-top:6px' }, refs.prog, ' \u00B7 ', refs.time));
 
-    var foot = h('div', { class: 'foot' },
+    var foot = h('div', { class: 'foot' + (guided ? ' footg' : '') },
       h('div', { class: 'footinfo' }, refs.footProg, h('div', { class: 'bar sm' }, refs.footBar)),
       h('button', { class: 'btn', onclick: newIssue }, icon('plus', 16), 'New issue'),
       copyButton('btn primary', 'Copy notes', function () { return C.buildNotes(p, st).text; }, 'Notes copied. Paste into Jira.'));
@@ -6730,6 +6811,7 @@ window.WB_DEMO = true;
     var supBar = supersedeBar(run); if (supBar) runHost.appendChild(supBar);
     runHost.appendChild(h('div', { class: 'detailgrid' }, left, right));
     runHost.appendChild(foot);
+    if (guided && run.pmenu) phoneMenu().forEach(function (n) { runHost.appendChild(n); });
     run.lastPct = pct0; run.last = null;
     updateNotes(); tickTime();
     if (ui.scrollNext) { // after a tick, glide the next step into view
